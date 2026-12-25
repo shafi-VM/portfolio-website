@@ -116,7 +116,7 @@ const Projects = () => {
               <span className="hidden sm:block h-px flex-1 bg-slate-dark/10 ml-4" />
             </h2>
             <p className="text-slate-dark/55 max-w-2xl">
-              A mix of production work and systems I&apos;ve built to understand things end to end.
+              A mix of my day job and systems I&apos;ve built to understand things end to end.
             </p>
           </div>
 

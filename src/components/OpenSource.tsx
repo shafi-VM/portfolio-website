@@ -1,15 +1,12 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { GitMerge, ExternalLink, Star } from 'lucide-react';
+import { GitMerge, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
 const OpenSource = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const { openSource } = portfolioData;
-
-  // All current contributions share one upstream repo — surface it once in the header.
-  const primary = openSource[0];
 
   return (
     <section id="open-source" className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-light/30">
@@ -27,27 +24,17 @@ const OpenSource = () => {
               <span className="hidden sm:block h-px flex-1 bg-slate-dark/10 ml-4" />
             </h2>
             <p className="text-slate-dark/60 max-w-2xl leading-relaxed">
-              I contribute fixes upstream to{' '}
-              {primary && (
-                <a
-                  href={primary.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-anthropic-coral font-medium hover:underline underline-offset-4 inline-flex items-center gap-1"
-                >
-                  {primary.repo}
-                  {primary.stars && (
-                    <span className="inline-flex items-center gap-0.5 font-mono text-xs text-slate-dark/50">
-                      <Star className="w-3 h-3" />
-                      {primary.stars}
-                    </span>
-                  )}
-                </a>
-              )}
-              {' '}— a major open-source commerce platform. Three of my pull requests are merged into{' '}
-              <code className="font-mono text-sm text-slate-dark/80">core-flows</code>,{' '}
-              <code className="font-mono text-sm text-slate-dark/80">auth</code>, and{' '}
-              <code className="font-mono text-sm text-slate-dark/80">promotion</code>.
+              14 of my pull requests have been merged across Medusa, Cal.com, CockroachDB, Cognee and Gitea,
+              almost all with a regression test. A selection is below;{' '}
+              <a
+                href="https://github.com/search?q=author%3Ashafi-VM+is%3Apr+is%3Amerged&type=pullrequests"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-anthropic-coral font-medium hover:underline underline-offset-4"
+              >
+                the full list is on GitHub
+              </a>
+              .
             </p>
           </div>
 
@@ -78,7 +65,9 @@ const OpenSource = () => {
                       <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-anthropic-coral/10 text-anthropic-coral">
                         {pr.area}
                       </span>
-                      <span className="font-mono text-xs text-slate-dark/45">#{pr.prNumber}</span>
+                      <span className="font-mono text-xs text-slate-dark/45">
+                        {pr.repo} #{pr.prNumber}
+                      </span>
                     </div>
 
                     <h3 className="font-semibold text-slate-dark leading-snug transition-colors duration-300 group-hover:text-anthropic-coral">

@@ -19,8 +19,8 @@ const lines: Tok[][] = [
   [{ t: '  based', c: 'key' }, { t: ': ', c: 'p' }, { t: '"Hyderabad, India"', c: 'str' }, { t: ',', c: 'p' }],
   [{ t: '  focus', c: 'key' }, { t: ': ', c: 'p' }, { t: '["multi-tenancy", "RAG", "systems"]', c: 'str' }, { t: ',', c: 'p' }],
   [{ t: '  writes', c: 'key' }, { t: ': ', c: 'p' }, { t: '["Go", "Python", "TypeScript"]', c: 'str' }, { t: ',', c: 'p' }],
-  [{ t: '  shipping', c: 'key' }, { t: ': ', c: 'p' }, { t: '"QORRO — AI banking platform"', c: 'str' }, { t: ',', c: 'p' }],
-  [{ t: '  openSource', c: 'key' }, { t: ': ', c: 'p' }, { t: '"3 PRs → medusajs/medusa"', c: 'str' }, { t: ',', c: 'p' }],
+  [{ t: '  shipping', c: 'key' }, { t: ': ', c: 'p' }, { t: '"QORRO, AI platform for U.S. banks"', c: 'str' }, { t: ',', c: 'p' }],
+  [{ t: '  openSource', c: 'key' }, { t: ': ', c: 'p' }, { t: '"14 merged PRs (CockroachDB, Medusa, Cal.com)"', c: 'str' }, { t: ',', c: 'p' }],
   [{ t: '  openTo', c: 'key' }, { t: ': ', c: 'p' }, { t: '"backend · AI roles"', c: 'str' }],
   [{ t: '}', c: 'p' }],
 ];
