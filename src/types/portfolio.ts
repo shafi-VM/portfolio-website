@@ -67,8 +67,24 @@ export interface Personal {
   bio: string[];
 }
 
+export type CaseStudyDiagram = 'tenancy' | 'llm' | 'guide';
+
+export interface CaseStudy {
+  id: string;
+  kicker: string;
+  headline: string;
+  dek: string;
+  myRole: string;
+  problem: string;
+  approach: string[];
+  result: string;
+  diagram: CaseStudyDiagram;
+}
+
 export interface PortfolioData {
+  edition: string;
   personal: Personal;
+  caseStudies: CaseStudy[];
   now: string[];
   experience: Experience[];
   education: Education[];

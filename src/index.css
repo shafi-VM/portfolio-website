@@ -9,53 +9,29 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
-    /* ── Light theme (default) ─────────────────────────── */
-    --bg: 245 245 240;          /* warm cream paper      */
-    --surface: 255 255 255;     /* cards / glass         */
-    --surface-2: 233 230 222;   /* alternating sections  */
-    --ink: 42 42 42;            /* primary text          */
-    --coral: 217 119 87;        /* #d97757 accent        */
-    --coral-light: 232 155 127; /* #e89b7f               */
-    --dot: 42 42 42;            /* paper texture color   */
-    --dot-alpha: 0.04;
+    /* Day edition */
+    --paper: 244 239 229; /* newsprint */
+    --tint: 235 228 214; /* boxed sidebars */
+    --ink: 27 26 23;
+    --press: 176 38 28; /* press red, the one accent */
 
     color-scheme: light;
   }
 
-  /* `:root.dark` (specificity 0,2,0) always beats `:root` (0,1,0), so the dark
-     overrides win regardless of source/cascade order — immune to HMR reordering. */
+  /* Night edition. `:root.dark` outranks `:root`, so it wins regardless of order. */
   :root.dark {
-    /* ── Dark theme ────────────────────────────────────── */
-    --bg: 16 16 18;             /* near-black            */
-    --surface: 28 28 32;        /* cards / glass         */
-    --surface-2: 24 24 28;      /* alternating sections  */
-    --ink: 234 233 228;         /* warm off-white text   */
-    --coral: 233 145 112;       /* brighter coral        */
-    --coral-light: 240 170 145;
-    --dot: 234 233 228;
-    --dot-alpha: 0.05;
+    --paper: 20 19 17;
+    --tint: 31 29 26;
+    --ink: 234 229 219;
+    --press: 239 112 94;
 
     color-scheme: dark;
   }
 
   body {
-    @apply text-slate-dark font-sans;
+    @apply bg-paper font-serif text-ink;
     margin: 0;
     min-height: 100vh;
-    background-color: rgb(var(--bg));
-    background-image:
-      /* Dot grid pattern */
-      radial-gradient(circle at 1px 1px, rgb(var(--dot) / var(--dot-alpha)) 1px, transparent 0),
-      /* Subtle diagonal grain */
-      repeating-linear-gradient(
-        45deg,
-        rgb(var(--dot) / calc(var(--dot-alpha) * 0.25)) 0px,
-        rgb(var(--dot) / calc(var(--dot-alpha) * 0.25)) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-    background-size: 28px 28px, 4px 4px;
-    transition: background-color 0.4s ease;
   }
 
   html {
@@ -63,30 +39,35 @@
   }
 
   ::selection {
-    @apply bg-anthropic-coral/25;
+    @apply bg-press/20;
   }
 
-  /* Themed scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
+  a {
+    text-underline-offset: 3px;
   }
-  ::-webkit-scrollbar-track {
-    background: rgb(var(--bg));
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(var(--ink) / 0.18);
-    border-radius: 999px;
-    border: 2px solid rgb(var(--bg));
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--coral) / 0.6);
+}
+
+@layer components {
+  /* Small capitals-style labels: datelines, kickers, section flags. */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em];
   }
 
-  /* Custom cursor only on devices with a precise pointer (desktop) */
-  @media (hover: hover) and (pointer: fine) {
-    * {
-      cursor: none !important;
-    }
+  /* Newspaper rules */
+  .rule {
+    @apply border-ink/80;
+  }
+  .rule-thin {
+    @apply border-ink/20;
+  }
+
+  /* Section flag: a heavy rule with a label sitting on it. */
+  .section-flag {
+    @apply flex items-baseline justify-between gap-4 border-t-[3px] border-ink/90 pt-2;
+  }
+
+  .link {
+    @apply underline decoration-ink/30 hover:decoration-press hover:text-press;
   }
 }
 
@@ -94,34 +75,13 @@
   .text-balance {
     text-wrap: balance;
   }
-  .text-gradient {
-    @apply bg-gradient-to-r from-anthropic-coral to-anthropic-coral-light bg-clip-text text-transparent;
-  }
-
-  /* Subtle film grain — one fixed, static SVG-noise layer.
-     A separate composited layer (not background-attachment: fixed), so it
-     does NOT repaint on scroll and keeps scrolling at 60fps. */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
-  }
-  :root.dark .grain {
-    opacity: 0.085;
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 }

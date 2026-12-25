@@ -1,6 +1,8 @@
 import type { PortfolioData } from '../types/portfolio';
 
 export const portfolioData: PortfolioData = {
+  edition: 'December 2026',
+
   personal: {
     name: 'Shafi Ahmed',
     title: 'Backend & AI Engineer',
@@ -18,6 +20,67 @@ export const portfolioData: PortfolioData = {
       'Outside work I fix bugs in open-source projects. 14 have been merged so far, across Medusa, Cal.com, CockroachDB, Cognee and Gitea.',
     ],
   },
+
+  // Design-level write-ups of work on QORRO. No code, client names or internal details.
+  caseStudies: [
+    {
+      id: 'tenancy',
+      kicker: 'Multi-tenancy · PostgreSQL',
+      headline: 'One CI check found five tables shipping without tenant protection',
+      dek: "How QORRO keeps each bank's data apart even when application code gets it wrong.",
+      myRole: 'Designed and built the tenancy model and the CI check.',
+      problem:
+        "QORRO serves several U.S. banks from one codebase. A single missed WHERE clause could show one bank's customers to another, and code review alone won't catch every one.",
+      approach: [
+        'Each bank gets its own Postgres database. A shared control plane knows which database belongs to which bank and routes each request there.',
+        'Inside each database, about 75 row-level security policies are generated from code, so a new table gets the same rules as the rest.',
+        'The app connects as a role that cannot bypass those policies, so even a buggy query only returns rows the current user may see.',
+        'New banks are provisioned atomically from a pool of pre-built databases, so a failed onboarding never leaves a half-built tenant.',
+        'A CI check compares the policies with the live schema catalog and fails the build if any table is unprotected.',
+      ],
+      result:
+        'The first time the check ran, it found 5 tables that had shipped without protection. Now a new table without policies fails the build.',
+      diagram: 'tenancy',
+    },
+    {
+      id: 'llm',
+      kicker: 'LLM infrastructure',
+      headline: '500 records in, 20 out: making bulk AI generation survive rate limits',
+      dek: 'What changed once the LLM layer stopped treating every error the same way.',
+      myRole: 'Built the shared LLM layer and the batch and pre-warm paths.',
+      problem:
+        "Bankers' AI content is generated in bulk across hundreds of customer records. Provider rate limits meant only about 20 records of a 500-record batch finished per request, and opening a customer view meant a 14 second wait while content generated.",
+      approach: [
+        'One shared client over OpenAI, Anthropic and Gemini, used by all 17 code paths that call a model.',
+        'Retries back off on rate limits, and never retry a client error that would fail the same way again.',
+        'Bounded concurrency, with records that hit a limit deferred to a later pass instead of failing the batch.',
+        "Token and latency logging on every call, and per-org quotas so one bank can't use up another's budget.",
+        'Content is generated ahead of time for each org (pre-warming) instead of when a banker opens the page.',
+      ],
+      result:
+        'In testing, batches keep going under rate limits instead of stopping at about 20 records, and the 14 second wait on each banker view is gone.',
+      diagram: 'llm',
+    },
+    {
+      id: 'guide',
+      kicker: 'Applied AI · Privacy',
+      headline: "A conversation guide that never sees a customer's name or account number",
+      dek: 'Grounding an LLM in customer data without sending it personal data.',
+      myRole: "Wrote 19 of the 20 commits in the guide's backend module, and most of the Salesforce Canvas integration.",
+      problem:
+        "Before a call, a banker wants to know what to talk about. For customers the models hadn't scored, the guide's prompt was one line, and it still asked questions about a model that did not exist.",
+      approach: [
+        "Each guide is grounded in the factors behind the bank's recommendation scores for that customer.",
+        'For customers with no recommendation, a context layer describes what the bank can see: segment, products held, balances and activity.',
+        'No personal data reaches the model: no names, contact details, account numbers or credit scores, balances are rounded, and SSNs, card numbers, emails and phone numbers are masked in any text that is sent.',
+        'Business clients get business signals and products. Individuals are never asked about business goals.',
+        "The guide shows inside the banker's CRM through Salesforce Canvas, and exports as a one-page PDF.",
+      ],
+      result:
+        'Every customer gets a specific guide, including the ones the models never scored. It is in UAT with a pilot bank.',
+      diagram: 'guide',
+    },
+  ],
 
   now: [
     'Main backend engineer on QORRO at Samyama.ai',
@@ -202,7 +265,7 @@ export const portfolioData: PortfolioData = {
       title: 'Cast the inlined constant to the variable\'s type in InlineConstVar',
       area: 'optimizer',
       description:
-        'An optimizer rule inlined a constant of a different type without casting it, so some queries returned wrong results.',
+        'An optimizer rule swapped a column for a constant of a similar but not identical type, so type-sensitive filters silently dropped rows.',
       status: 'Merged',
     },
     {
@@ -214,7 +277,7 @@ export const portfolioData: PortfolioData = {
       title: "Don't scale zero-decimal currency amounts on PayPal order creation",
       area: 'payments',
       description:
-        'Amounts in currencies like JPY and KRW were treated as if they had cents, so customers were charged 100 times too little.',
+        'Amounts in zero-decimal currencies like the Japanese yen were divided by 100, so a ¥10,000 booking asked PayPal to collect ¥100 and was still marked as paid.',
       status: 'Merged',
     },
     {
@@ -225,7 +288,7 @@ export const portfolioData: PortfolioData = {
       prUrl: 'https://github.com/calcom/cal.diy/pull/30039',
       title: 'Respect zero-decimal currencies when charging and storing in HitPay',
       area: 'payments',
-      description: 'The same 100x undercharge in the HitPay integration, in both the charge and the stored amount.',
+      description: 'The same 100x undercharge in the HitPay integration (yen, won and dong), in both the charge and the stored amount.',
       status: 'Merged',
     },
     {
