@@ -10,20 +10,20 @@
     -moz-osx-font-smoothing: grayscale;
 
     /* Day edition */
-    --paper: 244 239 229; /* newsprint */
-    --tint: 235 228 214; /* boxed sidebars */
-    --ink: 27 26 23;
-    --press: 176 38 28; /* press red, the one accent */
+    --paper: 241 235 225; /* warm newsprint */
+    --tint: 232 224 211;
+    --ink: 33 29 24;
+    --press: 168 54 34; /* the one accent */
 
     color-scheme: light;
   }
 
   /* Night edition. `:root.dark` outranks `:root`, so it wins regardless of order. */
   :root.dark {
-    --paper: 20 19 17;
-    --tint: 31 29 26;
-    --ink: 234 229 219;
-    --press: 239 112 94;
+    --paper: 23 21 18;
+    --tint: 34 31 27;
+    --ink: 236 229 217;
+    --press: 232 128 96;
 
     color-scheme: dark;
   }
@@ -69,6 +69,24 @@
   .link {
     @apply underline decoration-ink/30 hover:decoration-press hover:text-press;
   }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor replaces the native one on precise pointers */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
 }
 
 @layer utilities {

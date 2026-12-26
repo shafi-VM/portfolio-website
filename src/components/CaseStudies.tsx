@@ -1,4 +1,7 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
+import { Reveal, SectionFlag } from './motion';
 import type { CaseStudyDiagram } from '../types/portfolio';
 
 // Each diagram is a left-to-right flow of columns; stacks vertically on small screens.
@@ -75,54 +78,80 @@ const Diagram = ({ kind }: { kind: CaseStudyDiagram }) => {
 
 const CaseStudies = () => {
   const { caseStudies } = portfolioData;
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section id="case-studies" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="section-flag">
-        <h2 className="label text-sm">Selected work</h2>
-        <span className="label hidden text-ink/60 sm:inline">Click a story to read it</span>
-      </div>
+    <section id="case-studies" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <SectionFlag n="01" title="Selected work" aside={<span className="label hidden text-ink/55 sm:inline">Click a story to read it</span>} />
 
-      <div className="mt-2 divide-y divide-ink/20">
-        {caseStudies.map((s, i) => (
-          <details key={s.id} id={s.id} className="group scroll-mt-6 py-6">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
-              <div>
-                <p className="label text-press">
-                  No. {i + 1} · {s.kicker}
-                </p>
-                <h3 className="text-balance mt-2 font-serif text-2xl font-bold leading-tight group-hover:text-press sm:text-3xl">
-                  {s.headline}
-                </h3>
-                <p className="mt-2 font-serif text-lg italic leading-snug text-ink/70">{s.dek}</p>
-              </div>
-              <span aria-hidden="true" className="label mt-1 shrink-0 text-ink/60">
-                <span className="group-open:hidden">Read +</span>
-                <span className="hidden group-open:inline">Close −</span>
-              </span>
-            </summary>
+      <div className="mt-4 divide-y divide-ink/15">
+        {caseStudies.map((s, i) => {
+          const isOpen = open === s.id;
+          return (
+            <Reveal key={s.id} delay={0.08 * i}>
+              <article id={s.id} className="scroll-mt-6 py-7">
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : s.id)}
+                  aria-expanded={isOpen}
+                  data-cursor={isOpen ? 'Close' : 'Read'}
+                  className="group flex w-full items-start justify-between gap-6 text-left"
+                >
+                  <div>
+                    <p className="label text-press">
+                      No. {i + 1} · {s.kicker}
+                    </p>
+                    <h3 className="text-balance mt-3 font-display text-3xl leading-[1.08] transition-colors duration-300 group-hover:text-press sm:text-[2.6rem]">
+                      {s.headline}
+                    </h3>
+                    <p className="mt-2 font-serif text-lg italic leading-snug text-ink/65">{s.dek}</p>
+                  </div>
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                    className="mt-1 font-display text-4xl leading-none text-ink/60"
+                  >
+                    +
+                  </motion.span>
+                </button>
 
-            <div className="text-pretty mt-6 max-w-3xl text-lg leading-relaxed">
-              <h4 className="label text-ink/60">The problem</h4>
-              <p className="mt-1">{s.problem}</p>
-              <Diagram kind={s.diagram} />
-              <h4 className="label text-ink/60">What I built</h4>
-              <ul className="mt-2 space-y-2">
-                {s.approach.map((step) => (
-                  <li key={step} className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:text-[10px] before:text-press before:content-['■']">
-                    {step}
-                  </li>
-                ))}
-              </ul>
-              <h4 className="label mt-6 text-ink/60">Result</h4>
-              <p className="mt-1 font-semibold">{s.result}</p>
-              <p className="mt-4 text-[15px] text-ink/70">
-                <span className="label mr-2 text-ink/60">My part</span>
-                {s.myRole}
-              </p>
-            </div>
-          </details>
-        ))}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="body"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="text-pretty max-w-3xl pt-7 text-lg leading-relaxed">
+                        <h4 className="label text-ink/55">The problem</h4>
+                        <p className="mt-1">{s.problem}</p>
+                        <Diagram kind={s.diagram} />
+                        <h4 className="label text-ink/55">What I built</h4>
+                        <ul className="mt-2 space-y-2">
+                          {s.approach.map((step) => (
+                            <li key={step} className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:text-[10px] before:text-press before:content-['■']">
+                              {step}
+                            </li>
+                          ))}
+                        </ul>
+                        <h4 className="label mt-6 text-ink/55">Result</h4>
+                        <p className="mt-1 font-semibold">{s.result}</p>
+                        <p className="mt-4 text-[15px] text-ink/70">
+                          <span className="label mr-2 text-ink/55">My part</span>
+                          {s.myRole}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

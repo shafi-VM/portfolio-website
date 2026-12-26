@@ -1,16 +1,22 @@
 import { portfolioData } from '../data/portfolio';
+import { MaskText, Rule } from './motion';
 
 const Colophon = () => {
   const { personal } = portfolioData;
 
   return (
-    <footer id="contact" className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6">
-      <div className="border-t-[3px] border-double border-ink/90 pt-8 text-center">
+    <footer id="contact" className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6">
+      <Rule className="h-px bg-ink/80" />
+      <Rule className="mt-[3px] h-px bg-ink/80" delay={0.1} />
+      <div className="pt-14 text-center">
         <p className="label text-ink/60">Letters to the editor</p>
-        <p className="text-balance mx-auto mt-3 max-w-2xl font-serif text-3xl font-bold leading-tight sm:text-4xl">
-          Hiring for backend or AI engineering? Write to me.
+        <p className="text-balance mx-auto mt-4 max-w-3xl font-display text-5xl leading-[1.02] sm:text-7xl">
+          <MaskText text="Hiring for backend or AI engineering? Write to me." stagger={0.05} />
         </p>
-        <a href={`mailto:${personal.email}`} className="link mt-4 inline-block font-serif text-xl">
+        <p className="mx-auto mt-6 max-w-xl text-lg text-ink/70">
+          Full-time, contract or freelance. On-site in Hyderabad, hybrid or remote.
+        </p>
+        <a href={`mailto:${personal.email}`} data-cursor="Write" className="link mt-4 inline-block font-serif text-xl">
           {personal.email}
         </a>
         <p className="label mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -26,7 +32,7 @@ const Colophon = () => {
         </p>
       </div>
       <p className="label mt-10 text-center text-ink/45">
-        Set in Newsreader and JetBrains Mono · Built with React and Tailwind · © {new Date().getFullYear()}{' '}
+        Set in Instrument Serif, Newsreader and JetBrains Mono · Built with React and Tailwind · © {new Date().getFullYear()}{' '}
         {personal.name}
       </p>
     </footer>

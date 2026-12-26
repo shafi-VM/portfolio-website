@@ -1,4 +1,5 @@
 import { portfolioData } from '../data/portfolio';
+import { Reveal, SectionFlag } from './motion';
 
 const jobLines = [
   'QORRO (Sep 2025 to now): main backend engineer on an AI platform for U.S. banks. FastAPI, PostgreSQL, pgvector, GCP.',
@@ -12,15 +13,13 @@ const Work = () => {
   const job = experience[0];
 
   return (
-    <section id="work" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="section-flag">
-        <h2 className="label text-sm">Experience</h2>
-      </div>
+    <section id="work" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <SectionFlag n="04" title="Experience" />
 
-      <div className="mt-6 max-w-3xl">
+      <Reveal className="mt-8 max-w-3xl">
         <div>
           <p className="label text-ink/60">{job.period}</p>
-          <h3 className="mt-1 font-serif text-2xl font-bold">
+          <h3 className="mt-2 font-display text-3xl leading-tight">
             {job.role},{' '}
             <a href={job.companyUrl} target="_blank" rel="noopener noreferrer" className="link">
               {job.company}
@@ -44,8 +43,7 @@ const Work = () => {
             </p>
           ))}
         </div>
-
-      </div>
+      </Reveal>
     </section>
   );
 };

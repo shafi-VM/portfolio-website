@@ -13,6 +13,7 @@ export default {
       },
       fontFamily: {
         serif: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
     },
