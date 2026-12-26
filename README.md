@@ -1,32 +1,28 @@
-# Shafi Ahmed — Portfolio
+# Shafi Ahmed | Portfolio
 
-Personal portfolio of **Shafi Ahmed**, a Backend & AI Engineer. A single-page site built with
-React, TypeScript, Tailwind CSS, and Framer Motion — a warm coral/cream design system with a
-polished light/dark mode.
+My portfolio, laid out like a newspaper: a front page of real fixes and case studies,
+then the full write-ups, merged open-source PRs, and work history.
 
-## Features
+Live: https://shafi-ahmed-portfolio.vercel.app
 
-- 🎨 **Warm, minimal design** — Anthropic-inspired coral on a paper-texture background
-- 🌗 **Light / dark mode** — CSS-variable theming with a no-flash toggle (respects system preference)
-- ⚡ **Fast** — Vite build, ~113 kB gzipped JS
-- 🎭 **Smooth motion** — Framer Motion entrance + scroll animations (respects `prefers-reduced-motion`)
-- 📱 **Responsive** — mobile-first, works across breakpoints
-- 🖱️ **Custom cursor** — only on precise-pointer (desktop) devices; touch keeps native behaviour
-- 🔍 **SEO-ready** — Open Graph / Twitter meta, semantic markup, self-hosted résumé PDF
+## Design
+
+- Serif headlines (Newsreader), monospace datelines (JetBrains Mono), newsprint background
+- Day and night editions (follows the system setting, remembers a manual choice)
+- No loaders, animation library or splash screen: content is there on first paint
+- Responsive: columns collapse to a single column on phones
 
 ## Sections
 
-- **Hero** — role, tagline, availability badge, and a “by the numbers” stats strip
-- **About** — bio with an animated tech-tree visualization
-- **Experience** — current role (QORRO) with quantified highlights, plus **Education**
-- **Skills** — technologies grouped by category
-- **Projects** — flagship professional work + selected personal/systems projects
-- **Open Source** — merged pull requests to [`medusajs/medusa`](https://github.com/medusajs/medusa)
-- **Contact** — email, phone, and social links
+- **Front page**: lead case study, two open-source fixes, quick facts
+- **Case studies**: problem, diagram, what I built and result, at the design level only
+- **Fixes**: merged upstream PRs, linking to the full list on GitHub
+- **Work**: experience, side projects, tools
+- **Contact**: email, GitHub, LinkedIn, résumé
 
 ## Tech Stack
 
-React 19 · TypeScript · Vite · Tailwind CSS · Framer Motion · Lucide Icons
+React 19 · TypeScript · Vite · Tailwind CSS
 
 ## Getting Started
 
@@ -45,10 +41,10 @@ Requires Node.js 20.10+ (developed on Node 22).
 ```
 public/
 ├── favicon.svg
-└── Shafi_Ahmed_Resume.pdf      # self-hosted résumé (linked from the navbar/hero)
+└── Shafi_Ahmed_Resume.pdf      # self-hosted résumé
 src/
-├── components/                 # Navbar, Hero, About, Experience, Skills, Projects,
-│                               # OpenSource, Contact, Footer, ThemeToggle, CustomCursor, TechTree
+├── components/                 # Masthead, FrontPage, CaseStudies, Fixes, Work,
+│                               # Colophon, ThemeToggle
 ├── data/portfolio.ts           # all site content (single source of truth)
 ├── types/portfolio.ts          # content types
 ├── App.tsx

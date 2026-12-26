@@ -1,30 +1,27 @@
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Skills from './components/Skills';
+import Masthead from './components/Masthead';
+import FrontPage from './components/FrontPage';
+import CaseStudies from './components/CaseStudies';
+import Fixes from './components/Fixes';
 import Projects from './components/Projects';
-import OpenSource from './components/OpenSource';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
+import Work from './components/Work';
+import Colophon from './components/Colophon';
+import SmoothScroll from './components/SmoothScroll';
+import Cursor from './components/Cursor';
 
 function App() {
   return (
     <div className="min-h-screen">
-      <div className="grain" aria-hidden="true" />
-      <CustomCursor />
-      <Navbar />
+      <SmoothScroll />
+      <Cursor />
+      <Masthead />
       <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
+        <FrontPage />
+        <CaseStudies />
+        <Fixes />
         <Projects />
-        <OpenSource />
-        <Contact />
+        <Work />
       </main>
-      <Footer />
+      <Colophon />
     </div>
   );
 }
