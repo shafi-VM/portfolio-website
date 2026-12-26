@@ -43,6 +43,23 @@ export const portfolioData: PortfolioData = {
       diagram: 'tenancy',
     },
     {
+      id: 'backfill',
+      kicker: 'Data engineering · PostgreSQL',
+      headline: 'A 24-million-row update ran for 30 minutes, then threw all the work away',
+      dek: 'Making a large backfill finish, and safe to restart.',
+      myRole: 'Found the three failures by running the job, and rebuilt it.',
+      problem:
+        'A job had to attach labels to about 24 million bank transactions. Written as one UPDATE, it hit the 30 minute statement timeout and rolled back completely: nothing saved, and no progress to resume from.',
+      approach: [
+        'Split the job into date windows, so each batch commits on its own and a failure loses at most one window.',
+        'Nothing indexed what a batch looks for, so every batch scanned all 24M rows. A partial index on only the rows that need labels covers 4.3M rows, 17.8% of the table.',
+        'The database connection sometimes died mid-statement and hung instead of timing out; one run sat idle for 15 hours. Each window now reconnects and retries.',
+        'The update skips rows that are already correct, so retrying a window is safe and cheap.',
+      ],
+      result: 'The job now finishes, and an interrupted run redoes at most one window instead of starting over.',
+      diagram: 'backfill',
+    },
+    {
       id: 'llm',
       kicker: 'LLM infrastructure',
       headline: '500 records in, 20 out: making bulk AI generation survive rate limits',
@@ -182,7 +199,7 @@ export const portfolioData: PortfolioData = {
       category: 'Personal',
       featured: true,
       description:
-        'A hackathon project (two-person team, I was the primary author). An LLM gateway that blocks answers citing identifiers that are not in the retrieved context, and quarantines models whose answer quality drops even while infrastructure metrics look fine.',
+        'An LLM gateway that blocks answers citing identifiers missing from the retrieved context, and pulls a model out of rotation when its answer quality drops. Hackathon project; I was the primary author of a two-person team.',
       technologies: ['Go', 'OpenTelemetry', 'SigNoz'],
       highlights: [
         'Deterministic citation check that runs in under a millisecond.',
@@ -237,6 +254,29 @@ export const portfolioData: PortfolioData = {
         'Chat history in Redis with a configurable TTL.',
       ],
       githubLink: 'https://github.com/ita004/verifast-newsbot',
+    },
+    {
+      id: 7,
+      title: 'Analytics Engine',
+      tagline: 'Event analytics API',
+      category: 'Personal',
+      description:
+        'A backend for collecting website and app events and querying summaries, with API keys, Redis caching and rate limiting. Built on my older GitHub account.',
+      technologies: ['TypeScript', 'Express', 'PostgreSQL', 'Redis', 'Docker'],
+      highlights: [],
+      githubLink: 'https://github.com/ita004/analytics_engine',
+    },
+    {
+      id: 8,
+      title: 'Smart Bookmarks',
+      tagline: 'Private bookmarks with real-time sync',
+      category: 'Personal',
+      description:
+        "Google sign-in, row-level security so each user only sees their own bookmarks, and changes that sync live across open tabs.",
+      technologies: ['Next.js', 'Supabase', 'PostgreSQL RLS', 'TypeScript'],
+      highlights: [],
+      githubLink: 'https://github.com/shafi-VM/abstrabit',
+      liveLink: 'https://abstrabit-kd7k.vercel.app',
     },
     {
       id: 6,

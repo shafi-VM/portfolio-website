@@ -12,8 +12,17 @@ const diagrams: Record<CaseStudyDiagram, { caption: string; columns: string[][] 
       ['~75 RLS policies each', 'App role cannot bypass', 'CI check vs. schema'],
     ],
   },
+  backfill: {
+    caption: 'Fig. 2. Small committed windows over a partial index; a failed window is retried, not the whole job.',
+    columns: [
+      ['24M rows', 'Split into date windows'],
+      ['Partial index', '4.3M rows that need labels'],
+      ['Update one window', 'Skip rows already correct'],
+      ['Commit', 'On failure: reconnect, retry'],
+    ],
+  },
   llm: {
-    caption: 'Fig. 2. Every model call goes through one client, which owns retries, limits and logging.',
+    caption: 'Fig. 3. Every model call goes through one client, which owns retries, limits and logging.',
     columns: [
       ['17 call sites', 'Batch jobs', 'Pre-warm per org'],
       ['Shared LLM client', 'Backoff on rate limits', 'Per-org quotas', 'Token + latency log'],
@@ -21,7 +30,7 @@ const diagrams: Record<CaseStudyDiagram, { caption: string; columns: string[][] 
     ],
   },
   guide: {
-    caption: 'Fig. 3. The model gets scores and context, never personal data.',
+    caption: 'Fig. 4. The model gets scores and context, never personal data.',
     columns: [
       ['Customer record', 'Recommendation scores'],
       ['Context layer', 'Strip PII, round money'],
@@ -70,43 +79,49 @@ const CaseStudies = () => {
   return (
     <section id="case-studies" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="section-flag">
-        <h2 className="label text-sm">Case studies</h2>
-        <span className="label text-ink/60">Work on QORRO, described at the design level</span>
+        <h2 className="label text-sm">Selected work</h2>
+        <span className="label hidden text-ink/60 sm:inline">Click a story to read it</span>
       </div>
 
-      <div className="mt-6 divide-y divide-ink/20">
+      <div className="mt-2 divide-y divide-ink/20">
         {caseStudies.map((s, i) => (
-          <article key={s.id} id={s.id} className="scroll-mt-6 py-10 first:pt-4">
-            <div className="grid gap-8 lg:grid-cols-12">
-              <header className="lg:col-span-4">
+          <details key={s.id} id={s.id} className="group scroll-mt-6 py-6">
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+              <div>
                 <p className="label text-press">
                   No. {i + 1} · {s.kicker}
                 </p>
-                <h3 className="text-balance mt-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">{s.headline}</h3>
-                <p className="mt-3 font-serif text-lg italic leading-snug text-ink/75">{s.dek}</p>
-                <p className="mt-4 border-l-2 border-press pl-3 text-[15px] leading-snug text-ink/80">
-                  <span className="label block text-ink/60">My part</span>
-                  {s.myRole}
-                </p>
-              </header>
-
-              <div className="text-pretty text-lg leading-relaxed lg:col-span-8">
-                <h4 className="label text-ink/60">The problem</h4>
-                <p className="mt-1">{s.problem}</p>
-                <Diagram kind={s.diagram} />
-                <h4 className="label text-ink/60">What I built</h4>
-                <ul className="mt-2 space-y-2">
-                  {s.approach.map((step) => (
-                    <li key={step} className="relative pl-5 before:absolute before:left-0 before:text-press before:content-['■'] before:text-[10px] before:top-[0.55em]">
-                      {step}
-                    </li>
-                  ))}
-                </ul>
-                <h4 className="label mt-6 text-ink/60">Result</h4>
-                <p className="mt-1 font-semibold">{s.result}</p>
+                <h3 className="text-balance mt-2 font-serif text-2xl font-bold leading-tight group-hover:text-press sm:text-3xl">
+                  {s.headline}
+                </h3>
+                <p className="mt-2 font-serif text-lg italic leading-snug text-ink/70">{s.dek}</p>
               </div>
+              <span aria-hidden="true" className="label mt-1 shrink-0 text-ink/60">
+                <span className="group-open:hidden">Read +</span>
+                <span className="hidden group-open:inline">Close −</span>
+              </span>
+            </summary>
+
+            <div className="text-pretty mt-6 max-w-3xl text-lg leading-relaxed">
+              <h4 className="label text-ink/60">The problem</h4>
+              <p className="mt-1">{s.problem}</p>
+              <Diagram kind={s.diagram} />
+              <h4 className="label text-ink/60">What I built</h4>
+              <ul className="mt-2 space-y-2">
+                {s.approach.map((step) => (
+                  <li key={step} className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:text-[10px] before:text-press before:content-['■']">
+                    {step}
+                  </li>
+                ))}
+              </ul>
+              <h4 className="label mt-6 text-ink/60">Result</h4>
+              <p className="mt-1 font-semibold">{s.result}</p>
+              <p className="mt-4 text-[15px] text-ink/70">
+                <span className="label mr-2 text-ink/60">My part</span>
+                {s.myRole}
+              </p>
             </div>
-          </article>
+          </details>
         ))}
       </div>
     </section>

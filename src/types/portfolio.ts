@@ -67,7 +67,7 @@ export interface Personal {
   bio: string[];
 }
 
-export type CaseStudyDiagram = 'tenancy' | 'llm' | 'guide';
+export type CaseStudyDiagram = 'tenancy' | 'backfill' | 'llm' | 'guide';
 
 export interface CaseStudy {
   id: string;

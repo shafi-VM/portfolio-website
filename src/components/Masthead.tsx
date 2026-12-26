@@ -2,10 +2,10 @@ import { portfolioData } from '../data/portfolio';
 import ThemeToggle from './ThemeToggle';
 
 const sections = [
-  { href: '#front', label: 'Front page' },
-  { href: '#case-studies', label: 'Case studies' },
-  { href: '#fixes', label: 'Fixes' },
-  { href: '#work', label: 'Work' },
+  { href: '#case-studies', label: 'Selected work' },
+  { href: '#fixes', label: 'Open source' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#work', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -26,8 +26,8 @@ const Masthead = () => {
         </span>
       </div>
 
-      <div className="mt-3 border-y-[3px] border-double border-ink/90 py-5 text-center sm:py-7">
-        <h1 className="text-balance font-serif text-[2.6rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+      <div className="mt-3 border-y-[3px] border-double border-ink/90 py-4 text-center sm:py-5">
+        <h1 className="text-balance font-serif text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
           <span className="font-normal italic">The</span> Shafi Ahmed Changelog
         </h1>
         <p className="label mt-4 text-ink/70">Backend engineering, written up · Hyderabad, India</p>
