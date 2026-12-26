@@ -14,7 +14,7 @@ const Colophon = () => {
           <MaskText text="Hiring for backend or AI engineering? Write to me." stagger={0.05} />
         </p>
         <p className="mx-auto mt-6 max-w-xl text-lg text-ink/70">
-          Full-time, contract or freelance. On-site in Hyderabad, hybrid or remote.
+          Full-time, contract or freelance. Remote, hybrid or on-site, and happy to relocate.
         </p>
         <a href={`mailto:${personal.email}`} data-cursor="Write" className="link mt-4 inline-block font-serif text-xl">
           {personal.email}
