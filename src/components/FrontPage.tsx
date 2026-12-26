@@ -13,7 +13,7 @@ const FrontPage = () => {
   return (
     <section id="front" className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-14">
       <Reveal delay={1.1}>
-        <p className="label text-press">Backend engineer · Hyderabad · Open to full-time, contract or freelance</p>
+        <p className="label text-press">Backend engineer · Hyderabad, India</p>
       </Reveal>
       <h2 className="text-balance mt-5 max-w-5xl font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.4rem]">
         <MaskText

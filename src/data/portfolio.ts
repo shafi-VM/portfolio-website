@@ -102,7 +102,6 @@ export const portfolioData: PortfolioData = {
   now: [
     'Main backend engineer on QORRO at Samyama.ai',
     'Fixing bugs upstream in Medusa, Cal.com and CockroachDB',
-    'Open to full-time, contract or freelance work: remote, hybrid or on-site, and happy to relocate',
   ],
 
   experience: [
